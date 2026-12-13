@@ -463,8 +463,10 @@ This project is currently developed for educational and project demonstration pu
 
 ## 👩‍💻 Developed By
 
-**Aurora Escapes – AI-Powered Smart Tourism Platform**
+Meghana P.
+B.Tech – Computer Science and Engineering
+VIT-AP University
 
-Built with the vision of making travel planning smarter, simpler, and more personalized.
+Project: Aurora Escapes – AI-Powered Smart Tourism Platform
 
-**Plan once. Adapt automatically. Travel confidently.**
+Built with passion for AI, technology, and innovation.
