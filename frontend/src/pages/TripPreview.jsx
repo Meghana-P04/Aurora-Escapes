@@ -62,7 +62,7 @@ function TripPreview() {
       {/* Navbar */}
       <nav className="border-b border-slate-200 bg-white">
 
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-4 sm:px-6 sm:py-5">
 
           <button
             onClick={() => navigate("/create-trip")}
@@ -93,7 +93,7 @@ function TripPreview() {
 
 
       {/* Main */}
-      <main className="px-6 py-12">
+      <main className="px-4 py-8 sm:px-6 sm:py-12">
 
         <div className="mx-auto max-w-5xl">
 
@@ -113,7 +113,7 @@ function TripPreview() {
               Trip preferences saved
             </p>
 
-            <h1 className="mt-3 font-serif text-4xl font-bold text-slate-900 sm:text-5xl">
+            <h1 className="mt-3 break-words font-serif text-3xl font-bold text-slate-900 sm:text-5xl">
               Your {trip.destination} adventure
             </h1>
 

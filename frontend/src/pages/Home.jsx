@@ -13,20 +13,26 @@ import {
   Sparkles,
   WalletCards,
   X,
+  UserCircle
 } from "lucide-react";
 
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
-function Home() { 
+function Home() {
   const [mobileMenu, setMobileMenu] = useState(false);
+
+  // Get Firebase authentication details
+  const { user, loading } = useAuth();
 
   return (
     <div className="min-h-screen bg-white text-slate-900">
 
       {/* ================= NAVBAR ================= */}
       <nav className="absolute left-0 right-0 top-0 z-50 border-b border-white/10 bg-slate-950/40 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 lg:px-10">
+
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-5 lg:px-10">
 
           {/* Logo */}
           <div className="flex items-center gap-3">
@@ -40,7 +46,7 @@ function Home() {
             </div>
 
             <div>
-              <h1 className="font-serif text-2xl font-bold tracking-tight text-white">
+              <h1 className="font-serif text-xl sm:text-2xl font-bold tracking-tight text-white">
                 Aurora Escapes
               </h1>
 
@@ -50,7 +56,6 @@ function Home() {
             </div>
 
           </div>
-
 
           {/* Desktop Navigation */}
           <div className="hidden items-center gap-9 md:flex">
@@ -76,6 +81,13 @@ function Home() {
               How It Works
             </a>
 
+            <Link
+              to="/explore"
+              className="text-sm text-white/85 transition hover:text-cyan-200"
+            >
+              Explore Destinations
+            </Link>
+
             <a
               href="#about"
               className="text-sm text-white/85 transition hover:text-cyan-200"
@@ -87,12 +99,27 @@ function Home() {
               <Search size={21} strokeWidth={1.8} />
             </button>
 
-            <button className="rounded-full border border-cyan-300 px-6 py-2.5 text-sm font-medium text-cyan-100 transition hover:bg-cyan-300 hover:text-slate-950">
-              Login
-            </button>
+            {/* Dynamic Login / Profile Button */}
+            {!loading && (
+              user ? (
+                <Link
+                  to="/profile"
+                  className="flex items-center gap-2 rounded-full border border-cyan-300 px-6 py-2.5 text-sm font-medium text-cyan-100 transition hover:bg-cyan-300 hover:text-slate-950"
+                >
+                  <UserCircle size={19} />
+                  Profile
+                </Link>
+              ) : (
+                <Link
+                  to="/login"
+                  className="rounded-full border border-cyan-300 px-6 py-2.5 text-sm font-medium text-cyan-100 transition hover:bg-cyan-300 hover:text-slate-950"
+                >
+                  Login
+                </Link>
+              )
+            )}
 
           </div>
-
 
           {/* Mobile menu button */}
           <button
@@ -104,32 +131,73 @@ function Home() {
 
         </div>
 
-
         {/* Mobile Navigation */}
         {mobileMenu && (
           <div className="border-t border-white/10 bg-slate-950 px-6 py-6 md:hidden">
 
             <div className="flex flex-col gap-5">
 
-              <a href="#home" className="text-white">
+              <a
+                href="#home"
+                onClick={() => setMobileMenu(false)}
+                className="text-white"
+              >
                 Home
               </a>
 
-              <a href="#features" className="text-white">
+              <a
+                href="#features"
+                onClick={() => setMobileMenu(false)}
+                className="text-white"
+              >
                 Features
               </a>
 
-              <a href="#how-it-works" className="text-white">
+              <a
+                href="#how-it-works"
+                onClick={() => setMobileMenu(false)}
+                className="text-white"
+              >
                 How It Works
               </a>
 
-              <a href="#about" className="text-white">
+              <Link
+                to="/explore"
+                onClick={() => setMobileMenu(false)}
+                className="text-white"
+              >
+                Explore Destinations
+              </Link>
+
+              <a
+                href="#about"
+                onClick={() => setMobileMenu(false)}
+                className="text-white"
+              >
                 About
               </a>
 
-              <button className="w-fit rounded-full border border-cyan-300 px-6 py-2 text-cyan-200">
-                Login
-              </button>
+              {/* Mobile Login / Profile */}
+              {!loading && (
+                user ? (
+                  <Link
+                    to="/profile"
+                    onClick={() => setMobileMenu(false)}
+                    className="flex w-fit items-center gap-2 rounded-full border border-cyan-300 px-6 py-2 text-cyan-200 transition hover:bg-cyan-300 hover:text-slate-950"
+                  >
+                    <UserCircle size={19} />
+                    Profile
+                  </Link>
+                ) : (
+                  <Link
+                    to="/login"
+                    onClick={() => setMobileMenu(false)}
+                    className="w-fit rounded-full border border-cyan-300 px-6 py-2 text-cyan-200 transition hover:bg-cyan-300 hover:text-slate-950"
+                  >
+                    Login
+                  </Link>
+                )
+              )}
 
             </div>
 
@@ -138,14 +206,12 @@ function Home() {
 
       </nav>
 
-
       {/* ================= HERO ================= */}
       <section
         id="home"
-        className="relative min-h-[720px] overflow-hidden bg-slate-950"
+        className="relative min-h-[620px] sm:min-h-[720px] overflow-hidden bg-slate-950"
       >
 
-        {/* Background */}
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{
@@ -154,10 +220,9 @@ function Home() {
           }}
         />
 
-        {/* Dark overlay */}
         <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/75 to-slate-950/20" />
 
-        <div className="relative mx-auto flex min-h-[720px] max-w-7xl items-center px-6 pt-24 lg:px-10">
+        <div className="relative mx-auto flex min-h-[620px] sm:min-h-[720px] max-w-7xl items-center px-4 py-24 sm:px-6 lg:px-10">
 
           <div className="max-w-3xl">
 
@@ -165,8 +230,7 @@ function Home() {
               AI-POWERED SMART TRAVEL
             </p>
 
-
-            <h1 className="font-serif text-5xl font-bold leading-[1.05] text-white sm:text-6xl lg:text-7xl">
+            <h1 className="font-serif text-4xl font-bold leading-tight text-white sm:text-6xl lg:text-7xl">
 
               Plan your journey.
 
@@ -178,39 +242,36 @@ function Home() {
 
             </h1>
 
-
             <p className="mt-7 max-w-2xl text-base leading-7 text-slate-200 sm:text-lg">
               Aurora Escapes creates personalized travel itineraries
               and automatically adapts your plans to weather, traffic,
               closures, budget, and your preferences.
             </p>
 
-
             {/* Buttons */}
-            <div className="mt-9 flex flex-col gap-4 sm:flex-row">
+            <div className="mt-8 flex w-full flex-col gap-3 sm:w-fit sm:flex-row sm:gap-4">
 
               <Link
-       to="/create-trip"
-      className="group flex items-center justify-center gap-3 rounded-full bg-cyan-300 px-7 py-4 font-semibold text-slate-950 transition hover:bg-cyan-200"
->
-   <Compass size={21} strokeWidth={2} />
+                to="/create-trip"
+                className="group flex items-center justify-center gap-3 rounded-full bg-cyan-300 px-7 py-4 font-semibold text-slate-950 transition hover:bg-cyan-200"
+              >
+                <Compass size={21} strokeWidth={2} />
 
-        Create My Trip
+                Create My Trip
 
-   <ArrowRight
-    size={19}
-    className="transition group-hover:translate-x-1"
-      />
-   </Link>
+                <ArrowRight
+                  size={19}
+                  className="transition group-hover:translate-x-1"
+                />
+              </Link>
 
-
-              <button className="flex items-center justify-center gap-3 rounded-full border border-cyan-300/80 px-7 py-4 font-semibold text-white transition hover:bg-white/10">
-
+              <Link
+                to="/explore"
+                className="flex items-center justify-center gap-3 rounded-full border border-cyan-300/80 px-7 py-4 font-semibold text-white transition hover:bg-white/10"
+              >
                 <Map size={21} strokeWidth={1.8} />
-
                 Explore Destinations
-
-              </button>
+              </Link>
 
             </div>
 
@@ -219,7 +280,6 @@ function Home() {
         </div>
 
       </section>
-
 
       {/* ================= FEATURES ================= */}
       <section
@@ -240,7 +300,6 @@ function Home() {
             </h2>
 
           </div>
-
 
           <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
 
@@ -274,7 +333,6 @@ function Home() {
 
       </section>
 
-
       {/* ================= HOW IT WORKS ================= */}
       <section
         id="how-it-works"
@@ -284,7 +342,6 @@ function Home() {
         <div className="absolute right-10 top-10 opacity-10">
           <MapPin size={150} />
         </div>
-
 
         <div className="relative mx-auto max-w-7xl">
 
@@ -299,7 +356,6 @@ function Home() {
             </h2>
 
           </div>
-
 
           <div className="mt-16 grid gap-14 md:grid-cols-3">
 
@@ -330,7 +386,6 @@ function Home() {
 
       </section>
 
-
       {/* ================= CTA ================= */}
       <section
         id="about"
@@ -346,7 +401,6 @@ function Home() {
         />
 
         <div className="absolute inset-0 bg-slate-950/65" />
-
 
         <div className="relative mx-auto grid max-w-7xl gap-14 lg:grid-cols-2 lg:items-center">
 
@@ -365,20 +419,19 @@ function Home() {
               Let Aurora Escapes plan the journey for you.
             </p>
 
-
-            <button className="group mt-8 flex items-center gap-3 rounded-full bg-cyan-300 px-8 py-4 font-semibold text-slate-950 transition hover:bg-cyan-200">
-
+            <Link
+              to="/create-trip"
+              className="group mt-8 flex w-fit items-center gap-3 rounded-full bg-cyan-300 px-8 py-4 font-semibold text-slate-950 transition hover:bg-cyan-200"
+            >
               Start Planning
 
               <ArrowRight
                 size={20}
                 className="transition group-hover:translate-x-1"
               />
-
-            </button>
+            </Link>
 
           </div>
-
 
           {/* CTA benefits */}
           <div className="grid gap-6 sm:grid-cols-3 lg:grid-cols-1">
@@ -404,7 +457,6 @@ function Home() {
 
       </section>
 
-
       {/* ================= FOOTER ================= */}
       <footer className="bg-slate-950 px-6 py-8 text-center">
 
@@ -418,7 +470,6 @@ function Home() {
   );
 }
 
-
 /* ================= FEATURE CARD ================= */
 
 function FeatureCard({ icon, title, description }) {
@@ -426,16 +477,12 @@ function FeatureCard({ icon, title, description }) {
     <div className="group rounded-2xl border border-slate-200 bg-white p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
 
       <div className="flex h-16 w-16 items-center justify-center rounded-full bg-cyan-50 text-slate-800 transition group-hover:bg-cyan-100">
-
         {icon}
-
       </div>
-
 
       <h3 className="mt-6 font-serif text-2xl font-bold text-slate-900">
         {title}
       </h3>
-
 
       <p className="mt-3 leading-7 text-slate-600">
         {description}
@@ -444,7 +491,6 @@ function FeatureCard({ icon, title, description }) {
     </div>
   );
 }
-
 
 /* ================= STEP ================= */
 
@@ -464,11 +510,9 @@ function Step({ number, icon, title, description }) {
 
       </div>
 
-
       <h3 className="mt-6 font-serif text-2xl font-bold text-slate-900">
         {title}
       </h3>
-
 
       <p className="mx-auto mt-4 max-w-sm leading-7 text-slate-600">
         {description}
@@ -477,7 +521,6 @@ function Step({ number, icon, title, description }) {
     </div>
   );
 }
-
 
 /* ================= BENEFIT ================= */
 
@@ -496,6 +539,5 @@ function Benefit({ icon, title }) {
     </div>
   );
 }
-
 
 export default Home;

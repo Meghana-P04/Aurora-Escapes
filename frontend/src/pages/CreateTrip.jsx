@@ -112,7 +112,7 @@ function CreateTrip() {
 
       <nav className="border-b border-slate-200 bg-white">
 
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-4 sm:px-6 sm:py-5">
 
           {/* LOGO */}
 
@@ -167,7 +167,7 @@ function CreateTrip() {
           MAIN
       ===================================================== */}
 
-      <main className="px-6 py-12">
+      <main className="px-4 py-8 sm:px-6 sm:py-12">
 
         <div className="mx-auto max-w-4xl">
 
@@ -181,7 +181,7 @@ function CreateTrip() {
               Your journey starts here
             </p>
 
-            <h1 className="mt-3 font-serif text-4xl font-bold text-slate-900 sm:text-5xl">
+            <h1 className="mt-3 font-serif text-3xl font-bold text-slate-900 sm:text-5xl">
               Create your perfect trip
             </h1>
 
@@ -199,7 +199,7 @@ function CreateTrip() {
 
           <form
             onSubmit={handleSubmit}
-            className="mt-12 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10"
+            className="mt-8 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:mt-12 sm:rounded-3xl sm:p-8 lg:p-10"
           >
 
             {/* =================================================

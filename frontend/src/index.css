@@ -1,3 +1,4 @@
+
 @import "tailwindcss";
 
 * {
@@ -6,9 +7,66 @@
 
 html {
   scroll-behavior: smooth;
+  width: 100%;
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
+  width: 100%;
+  min-width: 320px;
   font-family: Inter, system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+img,
+video,
+svg {
+  max-width: 100%;
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+}
+
+input,
+select,
+textarea {
+  min-width: 0;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Mobile devices */
+@media (max-width: 640px) {
+  h1 {
+    overflow-wrap: anywhere;
+  }
+
+  section {
+    scroll-margin-top: 80px;
+  }
+}
+
+/* Prevent oversized content */
+@media (max-width: 768px) {
+  pre,
+  table {
+    max-width: 100%;
+  }
 }

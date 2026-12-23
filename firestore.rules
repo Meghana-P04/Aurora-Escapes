@@ -1,0 +1,15 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Users can only access their own saved trips.
+    match /users/{userId}/trips/{tripId} {
+      allow read, create, update, delete: if request.auth != null
+        && request.auth.uid == userId;
+    }
+
+    // OTP records are server-only. Firebase Admin SDK bypasses these rules.
+    match /emailOtps/{otpId} {
+      allow read, write: if false;
+    }
+  }
+}
