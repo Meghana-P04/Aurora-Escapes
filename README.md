@@ -701,6 +701,4 @@ Built with passion for AI, technology, and innovation.
 
 ---
 
-<p align="center">
-  ⭐ If you like this project, consider giving the repository a star!
-</p>
+
